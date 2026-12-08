@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Living Word</title>
+        <link rel="icon" href="data:,">
+        <link href="/style.css" rel="stylesheet">
+    </head>
+
+
+    <body>
+        <div class="header">
+            <h1><strong>Living Word</strong></h1>
+            <img src="https://i.postimg.cc/tgjrWTVH/Golden-Bible-at-Sunset.png" alt="Bible with Notre Dame in Background" width="350">
+            <table>
+                <thead>
+                    <th>Total Contributions</th>
+                    <th>Books Explored</th>
+                    <th>Books Covered</th>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>{count}</td>
+                        <td>{books_count}</td>
+                        <td>{coverage}%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="add-contribution">
+            <h2>Add a Contribution</h2>
+            <form action="/contributions" method="POST">
+                <label>Book:</label>
+                <select name="book">
+                    <option>Genesis</option>
+                    <option>Exodus</option>
+                    <option>Leviticus</option>
+                    <option>Numbers</option>
+                    <option>Deuteronomy</option>
+                    <option>Joshua</option>
+                    <option>Judges</option>
+                    <option>Ruth</option>
+                    <option>1 Samuel</option>
+                    <option>2 Samuel</option>
+                    <option>1 Kings</option>
+                    <option>2 Kings</option>
+                    <option>1 Chronicles</option>
+                    <option>2 Chronicles</option>
+                    <option>Ezra</option>
+                    <option>Nehemiah</option>
+                    <option>Tobit</option>
+                    <option>Judith</option>
+                    <option>Esther</option>
+                    <option>1 Maccabees</option>
+                    <option>2 Maccabees</option>
+                    <option>Job</option>
+                    <option>Psalms</option>
+                    <option>Proverbs</option>
+                    <option>Ecclesiastes</option>
+                    <option>Song of Solomon</option>
+                    <option>Wisdom</option>
+                    <option>Sirach</option>
+                    <option>Isaiah</option>
+                    <option>Jeremiah</option>
+                    <option>Lamentations</option>
+                    <option>Baruch</option>
+                    <option>Ezekiel</option>
+                    <option>Daniel</option>
+                    <option>Hosea</option>
+                    <option>Joel</option>
+                    <option>Amos</option>
+                    <option>Obadiah</option>
+                    <option>Jonah</option>
+                    <option>Micah</option>
+                    <option>Nahum</option>
+                    <option>Habakkuk</option>
+                    <option>Zephaniah</option>
+                    <option>Haggai</option>
+                    <option>Zechariah</option>
+                    <option>Malachi</option>
+                    <option>Matthew</option>
+                    <option>Mark</option>
+                    <option>Luke</option>
+                    <option>John</option>
+                    <option>Acts</option>
+                    <option>Romans</option>
+                    <option>1 Corinthians</option>
+                    <option>2 Corinthians</option>
+                    <option>Galatians</option>
+                    <option>Ephesians</option>
+                    <option>Philippians</option>
+                    <option>Colossians</option>
+                    <option>1 Thessalonians</option>
+                    <option>2 Thessalonians</option>
+                    <option>1 Timothy</option>
+                    <option>2 Timothy</option>
+                    <option>Titus</option>
+                    <option>Philemon</option>
+                    <option>Hebrews</option>
+                    <option>James</option>
+                    <option>1 Peter</option>
+                    <option>2 Peter</option>
+                    <option>1 John</option>
+                    <option>2 John</option>
+                    <option>3 John</option>
+                    <option>Jude</option>
+                    <option>Revelation</option>
+                </select>
+
+                <label>Chapter:</label>
+                <input type="number" name="chapter" min="1" required>
+
+                <label>Verse(s):</label>
+                <input type="text" name="verse" required>
+
+                <p>
+                    <label>Reflection:</label>
+                    <textarea name="reflection"></textarea>
+                </p>
+
+                <p>
+                    <label>Name (optional):</label>
+                    <input type="text" name="name" placeholder="Anonymous">
+                </p>
+
+                <button type="submit">Contribute</button>
+            </form>
+        </div>
+
+        <div class='contributions-list'>
+            <h2>Recent Contributions</h2>
+            <ul>
+                {entries}
+            </ul>
+        </div>
+    </body>
+</html>
